@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 import settings from './src/data/settings.json' with { type: 'json' };
 
 export default defineConfig({
-  site: 'https://ghcouterringroad.org',
+  site: 'https://www.ghcouterringroad.org',
   trailingSlash: 'always',
   integrations: [react()],
   // Old links from posters and WhatsApp keep working.
