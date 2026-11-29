@@ -4,7 +4,7 @@ date: "2026-11-08"
 preacher: "Pastor Opeyemi Bankole"
 passage: "1 Timothy 4:12 · Matthew 5:16 · Philippians 2:12"
 summary: "Christian conduct is the outward evidence of an inward transformation. Remember whose you are."
-youtube: ""
+youtube: "https://www.youtube.com/watch?v=RGfmb4Nr1Ys"
 image: /assets/img/worship.jpg
 ---
 
