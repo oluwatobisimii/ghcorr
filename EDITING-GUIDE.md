@@ -84,3 +84,8 @@ Keep photos under about **600 KB**. Export them as JPG at 80% quality.
 - **The change isn't showing:** wait two minutes and refresh. On phones, pull down to refresh.
 - **"Build failed":** a field is probably in the wrong format, usually a date. Open the last thing you edited, fix it and save again. The live site keeps the last good version until then.
 - **Still stuck:** contact the web admin. Every change is in the history and can be rolled back.
+
+## Photo library
+
+- **Teens:** for any teen event or post, use a photo from `media/teens/` (pick it from the Media library when choosing an image). They are already compressed.
+- Keep new images under about 300 KB. Shrink them first at squoosh.app (WebP, quality ~78, 1600px wide).

@@ -166,13 +166,13 @@ const anniv = `/events/${settings.anniversaryEvent}/`;
       <div class="grid6">
         {[
           ['kid', 'Ages 0–12', 'Junior Church', 'Fun, Bible-based church for kids every Sunday.'],
-          ['teens', 'Ages 13–19', 'Teenage Church', 'Real faith for real teenage life.'],
+          ['/media/teens/teens-clapping.webp', 'Ages 13–19', 'Teenage Church', 'Real faith for real teenage life.'],
           ['fellow', 'Small groups', 'Missional Communities', 'Connect · Grow · Thrive, close to where you live.'],
           ['baby', 'Marriage', 'Couples Connect', 'Building Christ-centred homes together.'],
           ['youth', 'Singles', 'Singles & Successful', 'Purpose, friendship and growth for singles.'],
           ['grad', 'Grow deeper', 'School of Discipleship', 'Equipping believers to follow Jesus fully.'],
         ].map(([img, tag, title, text]) => (
-          <div class="card"><img src={`/assets/img/${img}.jpg`} alt="" loading="lazy"><div class="body"><span class="tag">{tag}</span><h3>{title}</h3><p>{text}</p></div></div>
+          <div class="card"><img src={img.startsWith('/') ? img : `/assets/img/${img}.jpg`} alt="" loading="lazy"><div class="body"><span class="tag">{tag}</span><h3>{title}</h3><p>{text}</p></div></div>
         ))}
       </div>
     </div>
