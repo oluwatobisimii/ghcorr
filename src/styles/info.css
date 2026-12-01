@@ -111,3 +111,14 @@
 .mn .ph img{position:absolute;right:-10%;top:-12%;width:70%;height:auto;aspect-ratio:auto;object-fit:contain;opacity:.18}
 .mn .ph span{position:relative;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.05;max-width:90%}
 @media (max-width:640px){.mn .ph{aspect-ratio:4/3;padding:12px}.mn .ph span{font-size:15px}}
+
+/* how to join a ministry */
+.join-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.join-steps article{border-radius:22px;padding:26px 24px;background:#fff;border:1.5px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.join-steps .n{font-size:34px;font-weight:800;letter-spacing:-.04em;color:var(--orange);line-height:1}
+.join-steps h3{font-size:21px;letter-spacing:-.02em;color:var(--navy)}
+.join-steps p{font-size:15px;color:var(--muted)}
+.join-acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px}
+.join-acts .more{font-weight:600;color:var(--navy)}
+.join-acts .more:hover{color:var(--orange)}
+@media (max-width:640px){.join-steps{grid-template-columns:1fr}}

@@ -254,7 +254,6 @@ content:
       - { name: summary, label: Short description, type: text, required: true, description: "One sentence" }
       - { name: image, label: Photo, type: image, description: "Optional, landscape works best" }
       - { name: meets, label: When it meets, type: string, description: "Optional, e.g. Saturdays, 4pm" }
-      - { name: joinUrl, label: Join link, type: string, description: "Optional sign-up link just for this ministry. Leave blank to use the general Join a ministry form." }
       - { name: order, label: Order in section, type: number, default: 0 }
       - { name: draft, label: Hide from website, type: boolean, default: false }
 
@@ -344,9 +343,8 @@ content:
         fields:
           - { name: prayer, label: Prayer request form, type: string }
           - { name: counselling, label: Counselling booking, type: string }
-          - { name: discipleship, label: School of Discipleship registration, type: string }
+          - { name: discipleship, label: School of Discipleship registration, type: string, description: "Also used by every Join button on Ministries & Groups" }
           - { name: baptism, label: Baptism class registration, type: string }
-          - { name: joinMinistry, label: Join a ministry form, type: string }
           - { name: findMc, label: Find a Missional Community form, type: string }
       - { name: discipleshipPhone, label: School of Discipleship enquiries phone, type: string }
       - { name: anniversaryEvent, label: "Event that /anniversary points to (file name)", type: string }

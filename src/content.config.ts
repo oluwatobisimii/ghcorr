@@ -211,8 +211,6 @@ const ministries = defineCollection({
     image: mediaPath.optional(),
     /** e.g. "Saturdays, 4pm" */
     meets: z.string().optional(),
-    /** Optional sign-up link just for this ministry */
-    joinUrl: z.string().optional(),
     order: z.number().default(0),
     draft: z.boolean().default(false),
   })),

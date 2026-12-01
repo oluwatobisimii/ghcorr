@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
-import { settings, whatsapp } from '../lib/settings';
+import { whatsapp, sodRegister, discipleshipPhone } from '../lib/settings';
 import '../styles/pages.css';
 import '../styles/info.css';
 
-const phone = settings.discipleshipPhone || settings.phone;
-const register = settings.forms.discipleship || whatsapp(phone, "Hello, I'd like to register for the next diet of the GHC School of Discipleship.");
+const phone = discipleshipPhone;
+const register = sodRegister;
 const external = /^https?:/.test(register) ? { target: '_blank', rel: 'noopener' } : {};
 const stages = [
   { n: "Believers' Class", title: 'Saints into members', text: 'Our membership class. Learn what we believe, who we are as a church and what it means to belong.', from: 'Start here' },

@@ -43,7 +43,6 @@ const settingsSchema = z.object({
     counselling: z.string().default(''),
     discipleship: z.string().default(''),
     baptism: z.string().default(''),
-    joinMinistry: z.string().default(''),
     findMc: z.string().default(''),
   }),
   discipleshipPhone: z.string().default(''),
@@ -60,3 +59,8 @@ export const whatsapp = (phone: string, text = '') =>
   `https://wa.me/234${phone.replace(/\D/g, '').replace(/^0/, '')}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 /** A form link if set, otherwise an email to the church with that subject */
 export const formOr = (url: string, subject: string) => url || `mailto:${settings.email}?subject=${encodeURIComponent(subject)}`;
+
+/** Where "Register for the School of Discipleship" goes: the form if set, otherwise WhatsApp. */
+export const discipleshipPhone = settings.discipleshipPhone || settings.phone;
+export const sodRegister = settings.forms.discipleship ||
+  whatsapp(discipleshipPhone, "Hello, I'd like to register for the next diet of the GHC School of Discipleship.");
