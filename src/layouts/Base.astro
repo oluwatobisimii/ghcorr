@@ -25,13 +25,13 @@ const highlight: NavLink[] = hl && hlEntry
   ? [{ label: hl.label, href: `/events/${hl.event}/`, highlight: true, hideAfter: endOf(hlEntry.data).toISOString() }]
   : [];
 const defaultLinks: NavLink[] = [
-  { label: 'About', href: '/#welcome' },
-  { label: 'Sundays', href: '/#visit' },
-  { label: 'Ministries', href: '/#ministries' },
-  { label: 'Sermons', href: '/sermons/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Ministries & Groups', href: '/ministries/' },
+  { label: 'Sermons & Resources', href: '/sermons/' },
   { label: 'Events', href: '/events/' },
   ...highlight,
-  { label: 'Give', href: '/#give' },
+  { label: 'Give', href: '/give/' },
 ];
 
 const {

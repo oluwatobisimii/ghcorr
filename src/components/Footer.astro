@@ -18,16 +18,17 @@ const serviceLines = (() => {
 })();
 const {
   columns = [
-    { heading: 'Service times', text: [...serviceLines, 'Weekday Prayer · 5:30am', `Office · ${settings.officeHours}`] },
+    { heading: 'Service times', text: [...serviceLines, `Morning Prayer (Telegram) · ${settings.morningPrayer.time.split(' ')[0]}`, `Office · ${settings.officeHours}`] },
     {
       heading: 'Explore',
       links: [
-        { label: 'About us', href: '/#welcome' },
-        { label: 'Plan a visit', href: '/#visit' },
-        { label: 'Ministries', href: '/#ministries' },
-        { label: 'Sermons', href: '/sermons/' },
+        { label: 'About us', href: '/about/' },
+        { label: 'Services', href: '/services/' },
+        { label: 'Ministries & Groups', href: '/ministries/' },
+        { label: 'School of Discipleship', href: '/school-of-discipleship/' },
+        { label: 'Sermons & Resources', href: '/sermons/' },
         { label: 'Events', href: '/events/' },
-        { label: 'Give', href: '/#give' },
+        { label: 'Give', href: '/give/' },
       ],
     },
   ],

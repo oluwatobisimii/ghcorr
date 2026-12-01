@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { settings, whatsapp } from '../lib/settings';
+import '../styles/pages.css';
+import '../styles/info.css';
+
+const phone = settings.discipleshipPhone || settings.phone;
+const register = settings.forms.discipleship || whatsapp(phone, "Hello, I'd like to register for the next diet of the GHC School of Discipleship.");
+const external = /^https?:/.test(register) ? { target: '_blank', rel: 'noopener' } : {};
+const stages = [
+  { n: "Believers' Class", title: 'Saints into members', text: 'Our membership class. Learn what we believe, who we are as a church and what it means to belong.', from: 'Start here' },
+  { n: 'Module 1', title: 'Members into disciples', text: 'Grow in the foundations of following Jesus: the Word, prayer and a life that reflects Christ.', from: "After the Believers' Class" },
+  { n: 'Module 2', title: 'Disciples into ministers', text: 'Discover your gifts and calling, and get equipped to serve in the church and beyond.', from: 'After Module 1' },
+  { n: 'Module 3', title: 'Ministers into soul winners', text: 'Be trained and sent to reach people for Christ and make disciples who make disciples.', from: 'After Module 2' },
+];
+---
+<Base title="School of Discipleship | Global Harvest Church Outer Ring Road" description="Register for the next diet of the Global Harvest Church School of Discipleship: Believers' Class and Modules 1 to 3." image="/assets/img/grad.jpg" sub>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">School of Discipleship</span>
+      <h1>Grow from member to disciple to soul winner.</h1>
+      <p>A step-by-step journey that equips every believer to follow Christ and fulfil their God-given purpose. Registration is open for the next diet.</p>
+      <div class="meta"><a class="btn btn-y" href={register} {...external}>Register for the next diet</a><a class="btn btn-o" href={`tel:${phone.replace(/\s/g, '')}`}>Enquiries: {phone}</a></div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">The journey</span><h2 class="h2">Four stages, one purpose.</h2></div>
+        <p class="lead">Each stage builds on the one before. If you're new to GHC, start with the Believers' Class.</p>
+      </div>
+      <div class="stages">
+        {stages.map((s) => (
+          <article class="stage"><span class="n">{s.n}</span><h3>{s.title}</h3><p>{s.text}</p><span class="from">{s.from}</span></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="info alt">
+    <div class="wrap story">
+      <img src="/assets/img/grad.jpg" alt="School of Discipleship graduates in their gowns" loading="lazy">
+      <div>
+        <span class="eyebrow">Register in advance</span>
+        <h2 class="h2">Save your place for the next diet.</h2>
+        <p class="lead">Register now and we'll reach out when the next diet is about to start, with dates, times and what to bring.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+          <a class="btn btn-n" href={register} {...external}>Register now</a>
+          <a class="btn btn-o" style="color:var(--navy);border-color:var(--navy)" href={whatsapp(phone, 'Hello, I have a question about the School of Discipleship.')} target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Footer />
+</Base>

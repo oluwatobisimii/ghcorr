@@ -89,3 +89,11 @@ Keep photos under about **600 KB**. Export them as JPG at 80% quality.
 
 - **Teens:** for any teen event or post, use a photo from `media/teens/` (pick it from the Media library when choosing an image). They are already compressed.
 - Keep new images under about 300 KB. Shrink them first at squoosh.app (WebP, quality ~78, 1600px wide).
+
+## Ministries, giving and forms
+
+- **Ministries & groups:** each ministry is one entry. Pick its section, write one sentence, and add a photo if you have one. Untick "Hide from website" to show it.
+- **Site settings → Giving:** bank account numbers, the account name and the SWIFT code shown on /give/.
+- **Site settings → Form and booking links:** paste a Google Form or booking link for prayer, counselling, School of Discipleship, baptism, joining a ministry or finding an MC. While a link is blank, the button opens an email (or WhatsApp for the School of Discipleship).
+- **Site settings → Our affirmation:** paste the text and it appears on /about/. **Bible reading plan PDF:** upload it and it appears under Sermons & Resources.
+- **Podcast:** the latest Purpose In Motion episodes update by themselves every night.

@@ -23,6 +23,30 @@ const settingsSchema = z.object({
     }),
   ),
   anniversaryEvent: z.string(),
+  podcast: z.object({ name: z.string(), url: z.string(), channelId: z.string().default('') }),
+  morningPrayer: z.object({ when: z.string(), time: z.string(), link: z.string() }),
+  /** Church affirmation; the About section hides while blank. One line per paragraph. */
+  affirmation: z.string().default(''),
+  /** Bible reading plan PDF (e.g. /media/resources/reading-plan.pdf) */
+  readingPlan: z.string().default(''),
+  giving: z.object({
+    bank: z.string(),
+    accountName: z.string().default(''),
+    swift: z.string().default(''),
+    accounts: z.array(z.object({ label: z.string(), number: z.string(), currency: z.string().default(''), note: z.string().default('') })),
+    projectTitle: z.string().default(''),
+    projectText: z.string().default(''),
+  }),
+  /** Links to the Google Forms / booking pages. Blank = fall back to email or WhatsApp. */
+  forms: z.object({
+    prayer: z.string().default(''),
+    counselling: z.string().default(''),
+    discipleship: z.string().default(''),
+    baptism: z.string().default(''),
+    joinMinistry: z.string().default(''),
+    findMc: z.string().default(''),
+  }),
+  discipleshipPhone: z.string().default(''),
   navHighlight: z.object({ label: z.string(), event: z.string() }).optional(),
 });
 
@@ -30,3 +54,9 @@ export type Settings = z.infer<typeof settingsSchema>;
 export const settings: Settings = settingsSchema.parse(raw);
 export const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(settings.mapQuery)}`;
 export const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(settings.mapQuery)}&output=embed`;
+
+/** WhatsApp link for a Nigerian number like "0705 557 5911" */
+export const whatsapp = (phone: string, text = '') =>
+  `https://wa.me/234${phone.replace(/\D/g, '').replace(/^0/, '')}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+/** A form link if set, otherwise an email to the church with that subject */
+export const formOr = (url: string, subject: string) => url || `mailto:${settings.email}?subject=${encodeURIComponent(subject)}`;

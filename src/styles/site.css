@@ -354,3 +354,12 @@ html.anim .sec-head .eyebrow[data-r]{transform:translate3d(-14px,0,0)}
 /* Wide pastors cut-out: fill the frame without distorting */
 .pastors .portrait picture{position:absolute;inset:0}
 .pastors .portrait img{left:0;transform:none;width:100%;height:94%;max-width:none;object-fit:cover;object-position:center bottom;top:auto}
+
+/* Longer menu labels (Ministries & Groups, Sermons & Resources) */
+.nav ul{gap:clamp(18px,1.9vw,34px)}
+.nav ul a{white-space:nowrap}
+.nav .live{white-space:nowrap}
+.nav .wrap{gap:24px}
+@media (max-width:1520px){.nav .live{display:none}}
+@media (max-width:1320px){.nav ul{font-size:14.5px}}
+@media (max-width:1180px){.nav ul{display:none}.burger{display:block}}

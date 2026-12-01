@@ -197,4 +197,25 @@ const weekly = defineCollection({
   })),
 });
 
-export const collections = { sermons, events, weekly };
+/* ------------------------------------------------------------------
+   MINISTRIES & GROUPS: one file per ministry in src/content/ministries/
+   Teams follow the church structure: Up (worship & prayer),
+   In (fellowships, serve teams) and Out (outreach).
+   ------------------------------------------------------------------ */
+const ministries = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/ministries' }),
+  schema: cleaned(z.object({
+    name: z.string(),
+    team: z.enum(['fellowship', 'worship', 'serve', 'outreach']),
+    summary: z.string(),
+    image: mediaPath.optional(),
+    /** e.g. "Saturdays, 4pm" */
+    meets: z.string().optional(),
+    /** Optional sign-up link just for this ministry */
+    joinUrl: z.string().optional(),
+    order: z.number().default(0),
+    draft: z.boolean().default(false),
+  })),
+});
+
+export const collections = { sermons, events, weekly, ministries };

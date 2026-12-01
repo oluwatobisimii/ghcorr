@@ -4,20 +4,25 @@ import Footer from '../../components/Footer.astro';
 import SermonCard from '../../components/SermonCard.astro';
 import { getSermons } from '../../lib/content';
 import { settings } from '../../lib/settings';
+import { getEpisodes } from '../../lib/podcast';
+import { youtubeThumb } from '../../lib/youtube';
+import { shortDate } from '../../lib/time';
 import '../../styles/pages.css';
+import '../../styles/info.css';
 
 const sermons = await getSermons();
 const [first, ...rest] = sermons;
 const series = [...new Set(sermons.map((s) => s.data.series).filter((x): x is string => !!x))];
+const episodes = await getEpisodes(settings.podcast.channelId);
 const preachers = [...new Set(sermons.map((s) => s.data.preacher).filter((x): x is string => !!x))];
 ---
-<Base title="Sermons | Global Harvest Church Outer Ring Road" description="Watch and listen to recent messages from Global Harvest Church Outer Ring Road, Ibadan." sub>
+<Base title="Sermons & Resources | Global Harvest Church Outer Ring Road" description="Watch and listen to recent messages, the Purpose In Motion podcast and resources from Global Harvest Church Outer Ring Road, Ibadan." sub>
   <section class="page-hero">
     <div class="wrap">
-      <span class="eyebrow">Sermons</span>
+      <span class="eyebrow">Sermons & Resources</span>
       <h1>Missed a Sunday? Catch up here.</h1>
       <p>Recent messages from GHC Outer Ring Road. Every service also streams live on YouTube, and audio goes up on Telegram.</p>
-      <div class="meta"><a class="btn btn-y" href={settings.youtube} target="_blank" rel="noopener">YouTube channel</a><a class="btn btn-o" href={settings.telegram} target="_blank" rel="noopener">Sermon archive on Telegram</a></div>
+      <div class="meta"><a class="btn btn-y" href={settings.youtube} target="_blank" rel="noopener">YouTube channel</a><a class="btn btn-o" href={settings.telegram} target="_blank" rel="noopener">Sermon archive on Telegram</a><a class="btn btn-o" href="#podcast">Podcast</a><a class="btn btn-o" href="#resources">Resources</a></div>
     </div>
   </section>
   <section>
@@ -32,6 +37,53 @@ const preachers = [...new Set(sermons.map((s) => s.data.preacher).filter((x): x 
       )}
       <div class="s-grid">
         {rest.map((s) => <SermonCard sermon={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="info alt" id="podcast">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Podcast</span><h2 class="h2">{settings.podcast.name}</h2></div>
+        <a class="btn btn-n" href={settings.podcast.url} target="_blank" rel="noopener">Subscribe on YouTube</a>
+      </div>
+      {episodes.length > 0 ? (
+        <div class="pod-grid">
+          {episodes.map((e) => (
+            <a class="pod" href={`https://www.youtube.com/watch?v=${e.id}`} target="_blank" rel="noopener">
+              <div class="thumb"><img src={youtubeThumb(e.id)} alt="" loading="lazy"></div>
+              <h4>{e.title}</h4>
+              {e.published && <small>{shortDate(e.published.slice(0, 10))}</small>}
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="lead">Conversations on faith, family and purpose. Watch every episode on YouTube.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="info" id="resources">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Resources</span><h2 class="h2">Grow through the week.</h2></div></div>
+      <div class="grid3">
+        <article class="res">
+          <h3>Bible reading plan</h3>
+          <p>Read through the Bible with the church family this year.</p>
+          {settings.readingPlan
+            ? <a class="btn btn-n" href={settings.readingPlan} target="_blank" rel="noopener" download>Download the PDF</a>
+            : <span class="btn btn-o" style="color:var(--muted);border-color:var(--line);cursor:default">PDF coming soon</span>}
+        </article>
+        <article class="res">
+          <h3>Sermon audio archive</h3>
+          <p>Every message, ready to listen to or download on Telegram.</p>
+          <a class="btn btn-n" href={settings.telegram} target="_blank" rel="noopener">Open Telegram</a>
+        </article>
+        <article class="res">
+          <h3>School of Discipleship</h3>
+          <p>Believers' Class and Modules 1 to 3. Register for the next diet.</p>
+          <a class="btn btn-n" href="/school-of-discipleship/">Learn more</a>
+        </article>
       </div>
     </div>
   </section>

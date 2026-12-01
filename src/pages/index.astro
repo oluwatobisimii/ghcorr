@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
-import { settings, mapsUrl } from '../lib/settings';
+import Purpose from '../components/Purpose.astro';
+import Pastors from '../components/Pastors.astro';
+import { settings, mapsUrl, formOr } from '../lib/settings';
 import { getSermons, sermonImage, getProgrammes } from '../lib/content';
 import { shortDate } from '../lib/time';
 
@@ -28,7 +30,7 @@ const anniv = `/events/${settings.anniversaryEvent}/`;
         <div class="times">
           <div><strong>{sundayTimes.join(' & ')}am</strong>Sunday Celebration</div>
           {midweek && <div><strong>{midweek.label}</strong>{midweek.name}</div>}
-          <div><strong>5:30am</strong>Weekday Prayer</div>
+          <div><strong>5:30am</strong>Morning Prayer · Telegram</div>
         </div>
       </div>
       <div class="collage">
@@ -79,25 +81,7 @@ const anniv = `/events/${settings.anniversaryEvent}/`;
   </section>
 
   <!-- VISION, MISSION, VALUES -->
-  <section class="purpose" id="purpose">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">Why we exist</span><h2 class="h2">Following Christ, <em>fulfilling purpose.</em></h2></div>
-        <p class="lead">The vision and mission every Global Harvest church shares, and the four values that shape how we live them out in Ibadan.</p>
-      </div>
-      <div class="vm">
-        <article><span class="k">Our vision</span><p>A global movement of Christ’s followers inspired to change their communities.</p></article>
-        <article><span class="k">Our mission</span><p>To raise followers of Christ and equip them to discover and accomplish their God-given purpose.</p></article>
-      </div>
-      <div class="float-head"><span class="k">Our core values</span><b aria-label="FLoAT">F<i>Lo</i>A<i>T</i></b></div>
-      <div class="values">
-        <article class="v1"><span class="l">F</span><h3>Family</h3><p>We do life together. Church is a family where everyone belongs and nobody walks alone.</p></article>
-        <article class="v2"><span class="l">Lo</span><h3>Love</h3><p>God’s love shapes how we treat one another, welcome strangers and serve our city.</p></article>
-        <article class="v3"><span class="l">A</span><h3>Authenticity</h3><p>Real people, real faith. Come as you are; we grow honestly, together.</p></article>
-        <article class="v4"><span class="l">T</span><h3>The Supernatural</h3><p>We expect God to move: in worship, in prayer, in healing and in changed lives.</p></article>
-      </div>
-    </div>
-  </section>
+  <Purpose />
 
   <!-- FIRST VISIT -->
   <section class="visit" id="visit">
@@ -141,20 +125,7 @@ const anniv = `/events/${settings.anniversaryEvent}/`;
   </section>
 
   <!-- PASTORS -->
-  <section class="pastors">
-    <div class="wrap">
-      <div class="portrait">
-        <div class="stripes"><i></i><i></i><i></i><i></i></div>
-        <picture><source srcset="/assets/img/resident-pastors.webp" type="image/webp"><img src="/assets/img/resident-pastors.png" alt="Pastors Bimbo and Wole Richards, Resident Pastors" loading="lazy" width="1024" height="979"></picture>
-      </div>
-      <div>
-        <span class="eyebrow">Our Resident Pastors</span>
-        <h2 class="h2" style="margin-top:14px">Meet Pastors Wole & Bimbo Richards</h2>
-        <blockquote>“Our prayer is that every person who walks through our doors follows Christ wholeheartedly and fulfils the purpose God created them for.”</blockquote>
-        <p class="sig">Pastors Wole & Bimbo Richards<small>Resident Pastors, GHC Outer Ring Road</small></p>
-      </div>
-    </div>
-  </section>
+  <Pastors />
 
   <!-- MINISTRIES -->
   <section class="min" id="ministries">
@@ -165,16 +136,17 @@ const anniv = `/events/${settings.anniversaryEvent}/`;
       </div>
       <div class="grid6">
         {[
-          ['kid', 'Ages 0–12', 'Junior Church', 'Fun, Bible-based church for kids every Sunday.'],
-          ['/media/teens/teens-clapping.webp', 'Ages 13–19', 'Teenage Church', 'Real faith for real teenage life.'],
-          ['fellow', 'Small groups', 'Missional Communities', 'Connect · Grow · Thrive, close to where you live.'],
-          ['baby', 'Marriage', 'Couples Connect', 'Building Christ-centred homes together.'],
-          ['youth', 'Singles', 'Singles & Successful', 'Purpose, friendship and growth for singles.'],
-          ['grad', 'Grow deeper', 'School of Discipleship', 'Equipping believers to follow Jesus fully.'],
-        ].map(([img, tag, title, text]) => (
-          <div class="card"><img src={img.startsWith('/') ? img : `/assets/img/${img}.jpg`} alt="" loading="lazy"><div class="body"><span class="tag">{tag}</span><h3>{title}</h3><p>{text}</p></div></div>
+          ['kid', 'Ages 0–12', 'Junior Church', 'Fun, Bible-based church for kids every Sunday.', '/ministries/#fellowship'],
+          ['/media/teens/teens-clapping.webp', 'Ages 13–19', 'Teenage Church', 'Real faith for real teenage life.', '/ministries/#fellowship'],
+          ['fellow', 'Small groups', 'Missional Communities', 'Connect · Grow · Thrive, close to where you live.', formOr(settings.forms.findMc, 'Help me find a Missional Community near me')],
+          ['baby', 'Marriage', 'Couples Connect', 'Building Christ-centred homes together.', '/ministries/#fellowship'],
+          ['youth', 'Singles', 'Singles Fellowship', 'Purpose, friendship and growth for singles.', '/ministries/#fellowship'],
+          ['grad', 'Grow deeper', 'School of Discipleship', 'Register for the next diet: Believers’ Class to Module 3.', '/school-of-discipleship/'],
+        ].map(([img, tag, title, text, href]) => (
+          <a class="card" href={href}><img src={img.startsWith('/') ? img : `/assets/img/${img}.jpg`} alt="" loading="lazy"><div class="body"><span class="tag">{tag}</span><h3>{title}</h3><p>{text}</p></div></a>
         ))}
       </div>
+      <div style="text-align:center;margin-top:36px"><a class="btn btn-n" href="/ministries/">All ministries & groups <Icon name="arrow" /></a></div>
     </div>
   </section>
 
@@ -214,8 +186,8 @@ const anniv = `/events/${settings.anniversaryEvent}/`;
       <div class="panel give">
         <span class="eyebrow">Generosity</span>
         <h3>Give to what God is doing here.</h3>
-        <p>Your tithes and offerings fuel worship, outreach and care across Ibadan. Give securely online in under a minute.</p>
-        <a class="btn btn-n" href={settings.givingUrl || `mailto:${settings.email}?subject=Giving`}>Give online</a>
+        <p>Your tithes and offerings fuel worship, outreach and care across Ibadan. Give by bank transfer in Naira, Dollars or Pounds.</p>
+        <a class="btn btn-n" href="/give/">Ways to give</a>
         <img class="mark" src="/assets/logomark-colour.svg" alt="">
       </div>
       <div class="panel care">

@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import Purpose from '../components/Purpose.astro';
+import Pastors from '../components/Pastors.astro';
+import { settings } from '../lib/settings';
+import '../styles/pages.css';
+import '../styles/info.css';
+
+const affirmation = settings.affirmation.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+---
+<Base title="About us | Global Harvest Church Outer Ring Road" description="Who we are: a Spirit-filled church family on Outer Ring Road, Ibadan, following Christ and fulfilling purpose since 2011." sub>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">About us</span>
+      <h1>A spiritual family helping you follow Jesus.</h1>
+      <p>More than a congregation, we're a family. Come as you are.</p>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap story">
+      <img src="/assets/img/crowd.jpg" alt="A full auditorium during Sunday service at Global Harvest Church Outer Ring Road">
+      <div>
+        <span class="eyebrow">Who we are</span>
+        <h2 class="h2">Planted in Ibadan in 2011.</h2>
+        <p class="lead">Global Harvest Church Outer Ring Road is a growing, Spirit-filled community in Ibadan. We gather to worship, grow in the Word, pray, and serve our city, helping every person follow Christ and fulfil the purpose God created them for.</p>
+        <p class="lead">What began with a few people in a small room is now a family of thousands, all by His mercy.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+          <a class="btn btn-n" href="/services/">Service times</a>
+          <a class="btn btn-o" style="color:var(--navy);border-color:var(--navy)" href="/ministries/">Find your people</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Purpose />
+
+  {affirmation.length > 0 && (
+    <section class="info alt" id="affirmation">
+      <div class="wrap affirm">
+        <span class="eyebrow">Our affirmation</span>
+        <h2 class="h2">What we declare together</h2>
+        <div class="text">{affirmation.map((l) => <p>{l}</p>)}</div>
+      </div>
+    </section>
+  )}
+
+  <Pastors />
+  <Footer />
+</Base>

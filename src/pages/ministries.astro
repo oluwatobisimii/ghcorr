@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { settings, formOr } from '../lib/settings';
+import { getMinistries } from '../lib/ministries';
+import '../styles/pages.css';
+import '../styles/info.css';
+
+const groups = await getMinistries();
+const joinLink = (name: string, own?: string) => own || formOr(settings.forms.joinMinistry, `I'd like to join ${name}`);
+const ext = (u: string) => (/^https?:/.test(u) ? { target: '_blank', rel: 'noopener' } : {});
+---
+<Base title="Ministries & Groups | Global Harvest Church Outer Ring Road" description="Fellowships, groups and serve teams at Global Harvest Church Outer Ring Road. Find your people and get involved." sub>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Ministries & Groups</span>
+      <h1>There's a place for everyone.</h1>
+      <p>Don't do life alone. Join a fellowship for your season of life, serve on a team, or help us reach our city.</p>
+      <nav class="jump" aria-label="Jump to section">
+        {groups.filter((g) => g.items.length).map((g) => <a href={`#${g.team}`}>{g.label}</a>)}
+        <a href="/school-of-discipleship/">School of Discipleship</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      {groups.filter((g) => g.items.length).map((g) => (
+        <div class="team" id={g.team}>
+          <div class="team-head"><h2>{g.label}</h2><p>{g.blurb}</p></div>
+          <div class="grid4">
+            {g.items.map((m) => {
+              const href = joinLink(m.data.name, m.data.joinUrl);
+              return (
+                <article class="mn">
+                  {m.data.image
+                    ? <img src={m.data.image} alt="" loading="lazy">
+                    : <div class={`ph ${g.team}`}><img src="/assets/logomark-white.svg" alt=""></div>}
+                  <div class="b">
+                    <h3>{m.data.name}</h3>
+                    <p>{m.data.summary}</p>
+                    {m.data.meets && <span class="meets">{m.data.meets}</span>}
+                    <a class="join" href={href} {...ext(href)}>Join {m.data.name.length > 22 ? 'this team' : m.data.name} →</a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="info alt">
+    <div class="wrap">
+      <div class="cta-band">
+        <div><h2>Not sure where you fit?</h2><p>Tell us a little about yourself and we'll help you find the right group or team.</p></div>
+        <div class="acts"><a class="btn btn-y" href={formOr(settings.forms.joinMinistry, 'Help me find a ministry')} {...ext(settings.forms.joinMinistry)}>Help me find my place</a><a class="btn btn-o" href="/school-of-discipleship/">School of Discipleship</a></div>
+      </div>
+    </div>
+  </section>
+  <Footer />
+</Base>

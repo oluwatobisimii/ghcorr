@@ -227,6 +227,37 @@ content:
               - { name: style, type: select, options: { values: [plain, orange, blue] } }
           - { name: intro, label: Intro, type: text }
 
+  # ------------------------------------------------------------------ MINISTRIES
+  - name: ministries
+    label: Ministries & groups
+    type: collection
+    path: src/content/ministries
+    filename: "{primary}.md"
+    view:
+      fields: [name, team, order]
+      primary: name
+      sort: [team, order, name]
+      default:
+        sort: team
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - name: team
+        label: Section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: fellowship, label: "Fellowships & groups" }
+            - { value: worship, label: "Worship & prayer (Up team)" }
+            - { value: serve, label: "Serve teams (In team)" }
+            - { value: outreach, label: "Outreach (Out team)" }
+      - { name: summary, label: Short description, type: text, required: true, description: "One sentence" }
+      - { name: image, label: Photo, type: image, description: "Optional, landscape works best" }
+      - { name: meets, label: When it meets, type: string, description: "Optional, e.g. Saturdays, 4pm" }
+      - { name: joinUrl, label: Join link, type: string, description: "Optional sign-up link just for this ministry. Leave blank to use the general Join a ministry form." }
+      - { name: order, label: Order in section, type: number, default: 0 }
+      - { name: draft, label: Hide from website, type: boolean, default: false }
+
   # ------------------------------------------------------------------ WEEKLY
   - name: weekly
     label: Weekly programmes
@@ -273,6 +304,51 @@ content:
           - { name: weekday, label: Day, type: select, options: { values: [Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday] } }
           - { name: time, label: Time (24h, e.g. 17:30), type: string }
           - { name: label, label: Time as shown, type: string, description: "e.g. 5:30pm" }
+      - name: podcast
+        label: Podcast
+        type: object
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: url, label: Channel link, type: string }
+          - { name: channelId, label: YouTube channel ID (for latest episodes), type: string }
+      - name: morningPrayer
+        label: Early morning prayer
+        type: object
+        fields:
+          - { name: when, label: Days, type: string }
+          - { name: time, label: Time, type: string }
+          - { name: link, label: Telegram link, type: string }
+      - { name: affirmation, label: Our affirmation (About page), type: text, description: "One paragraph per line. The section stays hidden while this is blank." }
+      - { name: readingPlan, label: Bible reading plan PDF, type: file, description: "Upload the PDF. It appears under Sermons & Resources." }
+      - name: giving
+        label: Giving
+        type: object
+        fields:
+          - { name: bank, label: Bank, type: string }
+          - { name: accountName, label: Account name, type: string }
+          - { name: swift, label: SWIFT code (for Dollar/Pounds), type: string }
+          - name: accounts
+            label: Accounts
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: number, label: Account number, type: string }
+              - { name: currency, label: Currency, type: string }
+              - { name: note, label: Note, type: string }
+          - { name: projectTitle, label: Project heading, type: string }
+          - { name: projectText, label: Project verse or note, type: string }
+      - name: forms
+        label: Form and booking links (blank = email/WhatsApp)
+        type: object
+        fields:
+          - { name: prayer, label: Prayer request form, type: string }
+          - { name: counselling, label: Counselling booking, type: string }
+          - { name: discipleship, label: School of Discipleship registration, type: string }
+          - { name: baptism, label: Baptism class registration, type: string }
+          - { name: joinMinistry, label: Join a ministry form, type: string }
+          - { name: findMc, label: Find a Missional Community form, type: string }
+      - { name: discipleshipPhone, label: School of Discipleship enquiries phone, type: string }
       - { name: anniversaryEvent, label: "Event that /anniversary points to (file name)", type: string }
       - name: navHighlight
         label: Highlighted menu item (disappears after that event)

@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { settings } from '../lib/settings';
+import '../styles/pages.css';
+import '../styles/info.css';
+
+const g = settings.giving;
+const accounts = g.accounts;
+const project = accounts.find((a) => /capital|project/i.test(a.label));
+const spaced = (n: string) => n.replace(/(\d{4})(\d{3})(\d+)/, '$1 $2 $3');
+---
+<Base title="Give | Global Harvest Church Outer Ring Road" description="Give your tithes, offerings and project pledges to Global Harvest Church Outer Ring Road, Ibadan." sub>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Give</span>
+      <h1>Give to what God is doing here.</h1>
+      <p>Your tithes, offerings and pledges fuel worship, outreach and care across Ibadan. Give by bank transfer to any of the accounts below.</p>
+      {settings.givingUrl && <div class="meta"><a class="btn btn-y" href={settings.givingUrl} target="_blank" rel="noopener">Give online</a></div>}
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Bank transfer</span><h2 class="h2">Our {g.bank} accounts</h2></div>
+        <p class="lead">Tap "Copy number" and paste it into your banking app.{g.accountName && <> Account name: <b>{g.accountName}</b>.</>}</p>
+      </div>
+      <div class="accts">
+        {accounts.map((a) => (
+          <article class={`acc${a === project ? ' proj' : ''}`}>
+            <span class="k">{a.label}{a.currency && a.currency !== 'Naira' ? ` · ${a.currency}` : ''}</span>
+            <span class="num">{spaced(a.number)}</span>
+            <span class="bank">{g.bank}{g.accountName ? ` · ${g.accountName}` : ''}</span>
+            {a.note && <span class="note">{a.note}</span>}
+            <button data-copy={a.number}>Copy number</button>
+          </article>
+        ))}
+      </div>
+      {project && g.projectTitle && (
+        <div class="give-note"><b>{g.projectTitle}:</b> please send pledges to the {project.label} account ({project.number}). <em>{g.projectText}</em></div>
+      )}
+      {g.swift && <div class="give-note"><b>Giving from abroad?</b> Use the Dollar or Pounds account with SWIFT code <b>{g.swift}</b>.</div>}
+    </div>
+  </section>
+  <Footer />
+</Base>

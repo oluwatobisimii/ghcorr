@@ -12,10 +12,82 @@
   "givingUrl": "",
   "officeHours": "Tue–Fri, 9am–4pm",
   "services": [
-    { "name": "Sunday Celebration", "weekday": "Sunday", "time": "08:00", "label": "8:00am" },
-    { "name": "Sunday Celebration", "weekday": "Sunday", "time": "10:00", "label": "10:00am" },
-    { "name": "Wednesday Service", "weekday": "Wednesday", "time": "17:30", "label": "5:30pm" }
+    {
+      "name": "Sunday Celebration",
+      "weekday": "Sunday",
+      "time": "08:00",
+      "label": "8:00am"
+    },
+    {
+      "name": "Sunday Celebration",
+      "weekday": "Sunday",
+      "time": "10:00",
+      "label": "10:00am"
+    },
+    {
+      "name": "Wednesday Service",
+      "weekday": "Wednesday",
+      "time": "17:30",
+      "label": "5:30pm"
+    }
   ],
   "anniversaryEvent": "2026-opened-flood-gates",
-  "navHighlight": { "label": "15th Anniversary", "event": "2026-opened-flood-gates" }
+  "navHighlight": {
+    "label": "15th Anniversary",
+    "event": "2026-opened-flood-gates"
+  },
+  "podcast": {
+    "name": "Purpose In Motion Podcast",
+    "url": "https://www.youtube.com/@PurposeInMotionPodcast",
+    "channelId": "UCxtZy_KHeVLX7pEQ4l240yQ"
+  },
+  "morningPrayer": {
+    "when": "Monday – Friday",
+    "time": "5:30am – 6:00am",
+    "link": "https://t.me/ghcouterringroad"
+  },
+  "affirmation": "",
+  "readingPlan": "",
+  "giving": {
+    "bank": "First Bank",
+    "accountName": "",
+    "swift": "",
+    "accounts": [
+      {
+        "label": "Tithe & Offering",
+        "number": "2022339342",
+        "currency": "Naira",
+        "note": ""
+      },
+      {
+        "label": "Dollar account",
+        "number": "2022339407",
+        "currency": "USD",
+        "note": "For giving from abroad in US dollars"
+      },
+      {
+        "label": "Pounds account",
+        "number": "2022339414",
+        "currency": "GBP",
+        "note": "For giving from abroad in British pounds"
+      },
+      {
+        "label": "Capital & Projects",
+        "number": "2022339421",
+        "currency": "Naira",
+        "note": "Land Project pledges go here"
+      }
+    ],
+    "projectTitle": "Pledges towards the Land Project",
+    "projectText": "And my God shall supply all your needs according to His riches in glory by Christ Jesus. (Phil. 4:19)"
+  },
+  "forms": {
+    "prayer": "",
+    "counselling": "",
+    "discipleship": "",
+    "baptism": "",
+    "joinMinistry": "",
+    "findMc": ""
+  },
+  "discipleshipPhone": "0705 557 5911"
 }

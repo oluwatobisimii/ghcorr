@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { settings, mapsUrl, mapsEmbed } from '../lib/settings';
+import '../styles/pages.css';
+import '../styles/info.css';
+
+const sunday = settings.services.filter((s) => s.weekday === 'Sunday');
+const midweek = settings.services.filter((s) => s.weekday !== 'Sunday');
+const mp = settings.morningPrayer;
+---
+<Base title="Services | Global Harvest Church Outer Ring Road" description={`Service times at Global Harvest Church Outer Ring Road, Ibadan: Sunday ${sunday.map((s) => s.label).join(' & ')}, ${midweek.map((s) => `${s.weekday} ${s.label}`).join(', ')}, and morning prayer on Telegram.`} sub>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Services</span>
+      <h1>Come worship with us.</h1>
+      <p>Two celebration services every Sunday, a midweek service on Wednesday, and prayer online every weekday morning. Come in person or join us live.</p>
+      <div class="meta"><a class="btn btn-y" href={mapsUrl} target="_blank" rel="noopener">Get directions</a><a class="btn btn-o" href={settings.youtube} target="_blank" rel="noopener"><Icon name="youtube" size={18} /> Watch live</a></div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      <div class="grid3">
+        <article class="svc">
+          <span class="day">Every Sunday</span>
+          <span class="time">{sunday.map((s) => s.label.replace(':00', '')).join(' & ')}</span>
+          <h3>{sunday[0]?.name ?? 'Sunday Celebration'}</h3>
+          <p>Vibrant praise and worship, prayer and a practical message from the Bible. Kids have their own Junior Church. Also live on YouTube.</p>
+          <a class="btn btn-n" href="/#visit">What to expect</a>
+        </article>
+        {midweek.map((s) => (
+          <article class="svc">
+            <span class="day">Every {s.weekday}</span>
+            <span class="time">{s.label}</span>
+            <h3>Teaching & Communion</h3>
+            <p>Our midweek service: deeper Bible teaching, prayer and the Lord's Table. In the church auditorium and live on YouTube.</p>
+            <a class="btn btn-n" href={settings.youtube} target="_blank" rel="noopener">Join online</a>
+          </article>
+        ))}
+        <article class="svc dark">
+          <span class="tagline"><Icon name="telegram" size={14} /> Online only</span>
+          <span class="day">{mp.when}</span>
+          <span class="time">{mp.time.split(' ')[0]}</span>
+          <h3>Early Morning Prayer</h3>
+          <p>Start the day in prayer with the church family, {mp.time}, live on our Telegram channel. Join from anywhere.</p>
+          <a class="btn btn-y" href={mp.link} target="_blank" rel="noopener">Join on Telegram</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="info alt">
+    <div class="wrap where">
+      <div>
+        <span class="eyebrow">Find us</span>
+        <h2 class="h2">Where we meet</h2>
+        <address>{settings.address}</address>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-n" href={mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a>
+          <a class="btn btn-o" style="color:var(--navy);border-color:var(--navy)" href={`tel:${settings.phone.replace(/\s/g, '')}`}>Call {settings.phone}</a>
+        </div>
+        <p style="margin-top:22px;color:var(--muted);font-size:15px">Free parking on site. Our hosts will meet you at the gate and help you find a seat.</p>
+      </div>
+      <div class="map"><iframe src={mapsEmbed} loading="lazy" title="Map to Global Harvest Church Outer Ring Road" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      <div class="cta-band">
+        <div><h2>First time joining us?</h2><p>We'd love to know you're coming so someone can welcome you.</p></div>
+        <div class="acts"><a class="btn btn-y" href={`mailto:${settings.email}?subject=I'm%20visiting%20this%20Sunday`}>Let us know you're coming</a></div>
+      </div>
+    </div>
+  </section>
+  <Footer />
+</Base>
