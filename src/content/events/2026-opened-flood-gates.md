@@ -127,7 +127,7 @@ posters:
 
 gallery:
   eyebrow: 15 years of grace
-  heading: Look what the Lord has done.
+  heading: See what the Lord has done.
   intro: "Some of us came single and now have families. Some came looking for jobs and now run businesses. We came to say thank you."
   images:
     - /assets/img/family15.jpg
