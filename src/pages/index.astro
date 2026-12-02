@@ -182,6 +182,7 @@ const anniv = `/events/${settings.anniversaryEvent}/`;
 
   <!-- GIVE / CARE -->
   <section class="duo" id="give">
+    <span id="prayer"></span>
     <div class="wrap">
       <div class="panel give">
         <span class="eyebrow">Generosity</span>
@@ -194,7 +195,10 @@ const anniv = `/events/${settings.anniversaryEvent}/`;
         <span class="eyebrow">Care & Counselling</span>
         <h3>Need someone to talk to?</h3>
         <p>Our counselling team offers confidential, compassionate support, and we'd love to pray with you too.</p>
-        <a class="btn btn-n" href={`mailto:${settings.email}?subject=Prayer%20or%20counselling%20request`}>Request prayer or counselling</a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-n" href={formOr(settings.forms.prayer, 'Prayer request')} target="_blank" rel="noopener">Send a prayer request</a>
+          <a class="btn btn-n" href={formOr(settings.forms.counselling, 'Counselling request')}>Request counselling</a>
+        </div>
       </div>
     </div>
   </section>

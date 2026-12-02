@@ -71,7 +71,7 @@ const mp = settings.morningPrayer;
     <div class="wrap">
       <div class="cta-band">
         <div><h2>First time joining us?</h2><p>We'd love to know you're coming so someone can welcome you.</p></div>
-        <div class="acts"><a class="btn btn-y" href={`mailto:${settings.email}?subject=I'm%20visiting%20this%20Sunday`}>Let us know you're coming</a></div>
+        <div class="acts"><a class="btn btn-y" href={`mailto:${settings.email}?subject=I'm%20visiting%20this%20Sunday`}>Let us know you're coming</a>{settings.forms.prayer && <a class="btn btn-o" href={settings.forms.prayer} target="_blank" rel="noopener">Send a prayer request</a>}</div>
       </div>
     </div>
   </section>
